@@ -1,1037 +1,651 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rising Fitness Studio – Chennai</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --black: #0a0a0a;
-    --deep: #111111;
-    --card: #161616;
-    --border: #222222;
-    --orange: #FF4D00;
-    --amber: #FF8C00;
-    --white: #F5F0EB;
-    --muted: #888888;
-    --radius: 4px;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--black);
-    color: var(--white);
-    font-family: 'Barlow', sans-serif;
-    font-weight: 300;
-    overflow-x: hidden;
-    cursor: none;
-  }
-
-  /* Custom Cursor */
-  .cursor {
-    position: fixed;
-    width: 12px; height: 12px;
-    background: var(--orange);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: transform 0.1s ease;
-  }
-  .cursor-ring {
-    position: fixed;
-    width: 36px; height: 36px;
-    border: 1px solid rgba(255,77,0,0.5);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: all 0.15s ease;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 20px 60px;
-    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
-    backdrop-filter: blur(4px);
-  }
-  .nav-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.6rem;
-    letter-spacing: 3px;
-    color: var(--white);
-    text-decoration: none;
-  }
-  .nav-logo span { color: var(--orange); }
-  .nav-links { display: flex; gap: 36px; list-style: none; }
-  .nav-links a {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.85rem;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--orange); }
-  .nav-cta {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    background: var(--orange);
-    color: var(--white);
-    border: none;
-    padding: 10px 22px;
-    cursor: none;
-    transition: background 0.2s, transform 0.2s;
-  }
-  .nav-cta:hover { background: var(--amber); transform: translateY(-1px); }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 0 60px 80px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-bg {
-    position: absolute; inset: 0;
-    background: 
-      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(255,77,0,0.12), transparent),
-      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(255,140,0,0.06), transparent),
-      var(--black);
-  }
-  .hero-grid {
-    position: absolute; inset: 0;
-    background-image: 
-      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-  }
-  .hero-number {
-    position: absolute;
-    right: 60px; top: 50%;
-    transform: translateY(-50%);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(180px, 22vw, 340px);
-    color: rgba(255,77,0,0.06);
-    line-height: 1;
-    user-select: none;
-    letter-spacing: -10px;
-  }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--orange);
-    margin-bottom: 24px;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.2s forwards;
-  }
-  .hero-badge::before {
-    content: '';
-    display: inline-block;
-    width: 32px; height: 1px;
-    background: var(--orange);
-  }
-  .hero-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(64px, 9vw, 130px);
-    line-height: 0.92;
-    letter-spacing: 2px;
-    margin-bottom: 28px;
-    opacity: 0;
-    animation: fadeUp 0.9s 0.4s forwards;
-  }
-  .hero-title .accent { color: var(--orange); }
-  .hero-sub {
-    font-size: 1rem;
-    color: var(--muted);
-    max-width: 440px;
-    line-height: 1.7;
-    margin-bottom: 40px;
-    opacity: 0;
-    animation: fadeUp 0.9s 0.6s forwards;
-  }
-  .hero-actions {
-    display: flex; align-items: center; gap: 24px;
-    opacity: 0;
-    animation: fadeUp 0.9s 0.8s forwards;
-  }
-  .btn-primary {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.9rem;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    background: var(--orange);
-    color: var(--white);
-    border: none;
-    padding: 16px 36px;
-    cursor: none;
-    transition: all 0.25s;
-    position: relative;
-    overflow: hidden;
-  }
-  .btn-primary::after {
-    content: '';
-    position: absolute; inset: 0;
-    background: rgba(255,255,255,0.1);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-  }
-  .btn-primary:hover::after { transform: scaleX(1); }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,77,0,0.35); }
-  .btn-secondary {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.9rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--white);
-    text-decoration: none;
-    display: flex; align-items: center; gap: 8px;
-    transition: color 0.2s;
-  }
-  .btn-secondary:hover { color: var(--orange); }
-  .hero-stats {
-    position: absolute;
-    right: 60px; bottom: 80px;
-    display: flex; gap: 40px;
-    opacity: 0;
-    animation: fadeUp 0.9s 1s forwards;
-  }
-  .stat { text-align: right; }
-  .stat-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2.4rem;
-    color: var(--white);
-    line-height: 1;
-  }
-  .stat-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .stat-divider { width: 1px; background: var(--border); }
-
-  /* MARQUEE */
-  .marquee-wrap {
-    background: var(--orange);
-    overflow: hidden;
-    padding: 14px 0;
-  }
-  .marquee-track {
-    display: flex;
-    animation: marquee 18s linear infinite;
-    white-space: nowrap;
-  }
-  .marquee-item {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1rem;
-    letter-spacing: 4px;
-    padding: 0 32px;
-    color: rgba(255,255,255,0.9);
-    display: flex; align-items: center; gap: 32px;
-  }
-  .marquee-dot { width: 4px; height: 4px; background: rgba(255,255,255,0.5); border-radius: 50%; }
-
-  /* ABOUT */
-  .section { padding: 120px 60px; }
-  .section-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--orange);
-    margin-bottom: 20px;
-    display: flex; align-items: center; gap: 12px;
-  }
-  .section-label::after { content: ''; flex: 0 0 40px; height: 1px; background: var(--orange); }
-  .section-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(42px, 5.5vw, 80px);
-    line-height: 0.95;
-    letter-spacing: 1px;
-    margin-bottom: 28px;
-  }
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-  .about-text p {
-    color: var(--muted);
-    line-height: 1.85;
-    margin-bottom: 20px;
-    font-size: 1rem;
-  }
-  .about-features {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 36px;
-  }
-  .feature-chip {
-    display: flex; align-items: center; gap: 10px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
-    color: var(--white);
-    padding: 12px 16px;
-    border: 1px solid var(--border);
-    transition: border-color 0.2s, background 0.2s;
-  }
-  .feature-chip:hover { border-color: var(--orange); background: rgba(255,77,0,0.05); }
-  .feature-chip .dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; flex-shrink: 0; }
-  .about-visual {
-    position: relative;
-  }
-  .about-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 48px;
-    position: relative;
-    overflow: hidden;
-  }
-  .about-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--orange), var(--amber));
-  }
-  .rating-big {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 5rem;
-    color: var(--white);
-    line-height: 1;
-    margin-bottom: 8px;
-  }
-  .stars { display: flex; gap: 4px; margin-bottom: 12px; }
-  .star { color: var(--orange); font-size: 1.2rem; }
-  .rating-count { font-size: 0.85rem; color: var(--muted); }
-  .review-list { margin-top: 32px; display: flex; flex-direction: column; gap: 20px; }
-  .review-item { padding-top: 20px; border-top: 1px solid var(--border); }
-  .review-meta { display: flex; justify-content: space-between; margin-bottom: 8px; }
-  .review-author { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; letter-spacing: 1px; color: var(--white); }
-  .review-stars { color: var(--orange); font-size: 0.75rem; }
-  .review-text { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
-
-  /* SERVICES */
-  .services-bg { background: var(--deep); }
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    margin-top: 60px;
-  }
-  .service-card {
-    background: var(--card);
-    padding: 40px 36px;
-    border: 1px solid var(--border);
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.3s;
-    cursor: default;
-  }
-  .service-card:hover { transform: translateY(-4px); }
-  .service-card::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--orange), var(--amber));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s;
-  }
-  .service-card:hover::after { transform: scaleX(1); }
-  .service-icon {
-    font-size: 2rem;
-    margin-bottom: 20px;
-    display: block;
-  }
-  .service-num {
-    position: absolute;
-    top: 20px; right: 24px;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 3.5rem;
-    color: rgba(255,77,0,0.07);
-    line-height: 1;
-  }
-  .service-name {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.6rem;
-    letter-spacing: 1px;
-    margin-bottom: 12px;
-  }
-  .service-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
-
-  /* SCHEDULE */
-  .schedule-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 60px;
-  }
-  .schedule-table th {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding: 14px 20px;
-    text-align: left;
-    border-bottom: 1px solid var(--border);
-  }
-  .schedule-table td {
-    padding: 18px 20px;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.9rem;
-  }
-  .schedule-table tr:hover td { background: rgba(255,77,0,0.04); }
-  .tag {
-    display: inline-block;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 2px;
-  }
-  .tag-orange { background: rgba(255,77,0,0.15); color: var(--orange); }
-  .tag-white { background: rgba(255,255,255,0.07); color: var(--muted); }
-
-  /* HOURS + CONTACT */
-  .info-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px;
-  }
-  .info-block {
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 60px;
-  }
-  .info-block h3 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.8rem;
-    letter-spacing: 2px;
-    margin-bottom: 36px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--border);
-  }
-  .hours-list { display: flex; flex-direction: column; gap: 14px; }
-  .hours-row {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 0.9rem;
-  }
-  .hours-day { color: var(--muted); }
-  .hours-time { color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; letter-spacing: 1px; }
-  .hours-row.today .hours-day { color: var(--orange); }
-  .hours-row.today .hours-time { color: var(--orange); }
-  .open-now {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #4CAF50;
-    margin-bottom: 28px;
-  }
-  .open-dot {
-    width: 7px; height: 7px;
-    background: #4CAF50;
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-  }
-  .contact-items { display: flex; flex-direction: column; gap: 28px; }
-  .contact-item { display: flex; gap: 20px; align-items: flex-start; }
-  .contact-icon {
-    width: 44px; height: 44px;
-    border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.1rem;
-    flex-shrink: 0;
-    transition: border-color 0.2s, background 0.2s;
-  }
-  .contact-item:hover .contact-icon { border-color: var(--orange); background: rgba(255,77,0,0.08); }
-  .contact-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 4px;
-  }
-  .contact-value { font-size: 0.95rem; line-height: 1.5; }
-  .contact-value a { color: var(--white); text-decoration: none; transition: color 0.2s; }
-  .contact-value a:hover { color: var(--orange); }
-
-  /* CTA */
-  .cta-section {
-    background: var(--orange);
-    padding: 100px 60px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 40px;
-    position: relative;
-    overflow: hidden;
-  }
-  .cta-section::before {
-    content: 'RISE';
-    position: absolute;
-    right: -20px; top: 50%;
-    transform: translateY(-50%);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22vw;
-    color: rgba(0,0,0,0.1);
-    line-height: 1;
-    pointer-events: none;
-  }
-  .cta-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(48px, 6vw, 90px);
-    line-height: 0.95;
-    letter-spacing: 2px;
-    color: var(--black);
-  }
-  .cta-sub { font-size: 1rem; color: rgba(0,0,0,0.6); margin-top: 16px; line-height: 1.6; }
-  .cta-right { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; position: relative; z-index: 1; }
-  .cta-form { display: flex; gap: 0; width: 100%; max-width: 420px; }
-  .cta-form input {
-    flex: 1;
-    background: rgba(0,0,0,0.15);
-    border: none;
-    padding: 16px 20px;
-    font-family: 'Barlow', sans-serif;
-    font-size: 0.9rem;
-    color: var(--black);
-    outline: none;
-  }
-  .cta-form input::placeholder { color: rgba(0,0,0,0.4); }
-  .btn-dark {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.85rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    background: var(--black);
-    color: var(--white);
-    border: none;
-    padding: 16px 28px;
-    cursor: none;
-    white-space: nowrap;
-    transition: background 0.2s;
-  }
-  .btn-dark:hover { background: #1a1a1a; }
-  .cta-note { font-size: 0.78rem; color: rgba(0,0,0,0.5); }
-
-  /* FOOTER */
-  footer {
-    background: #050505;
-    padding: 60px;
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 60px;
-    border-top: 1px solid var(--border);
-  }
-  .footer-brand .nav-logo { font-size: 1.8rem; display: block; margin-bottom: 16px; }
-  .footer-brand p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; max-width: 260px; }
-  .footer-col h4 {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 20px;
-  }
-  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .footer-col a {
-    font-size: 0.9rem;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .footer-col a:hover { color: var(--orange); }
-  .footer-bottom {
-    background: #050505;
-    padding: 20px 60px;
-    display: flex; justify-content: space-between; align-items: center;
-    border-top: 1px solid var(--border);
-    font-size: 0.75rem;
-    color: var(--muted);
-  }
-  .footer-bottom a { color: var(--muted); text-decoration: none; }
-
-  /* MAP PLACEHOLDER */
-  .map-block {
-    background: var(--card);
-    border: 1px solid var(--border);
-    height: 280px;
-    display: flex; align-items: center; justify-content: center;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 24px;
-    position: relative;
-    overflow: hidden;
-  }
-  .map-grid {
-    position: absolute; inset: 0;
-    background-image: 
-      linear-gradient(rgba(255,77,0,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,77,0,0.04) 1px, transparent 1px);
-    background-size: 30px 30px;
-  }
-  .map-pin { font-size: 2.5rem; position: relative; z-index: 1; animation: bounce 2s infinite; }
-  .map-text {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    position: relative; z-index: 1;
-  }
-
-  /* ANIMATIONS */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.8); }
-  }
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-
-  /* SCROLL REVEAL */
-  .reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  @media (max-width: 900px) {
-    nav { padding: 16px 24px; }
-    .nav-links { display: none; }
-    .section { padding: 80px 24px; }
-    .hero { padding: 0 24px 60px; }
-    .hero-stats { right: 24px; bottom: 60px; }
-    .about-grid, .info-section { grid-template-columns: 1fr; }
-    .services-grid { grid-template-columns: 1fr; }
-    .cta-section { grid-template-columns: 1fr; padding: 60px 24px; }
-    footer { grid-template-columns: 1fr; padding: 40px 24px; }
-    .footer-bottom { padding: 16px 24px; flex-direction: column; gap: 8px; }
-    .info-block { padding: 36px 28px; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silk Heritage – Exquisite Indian Sarees</title>
+  <meta name="description" content="Discover our curated collection of authentic Indian sarees – Soft Silk, Silk Cotton, Pure Silk & Bridal Marriage Traditions. Timeless elegance meets heritage craft." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+  <!-- ========== TOP BAR ========== -->
+  <div class="topbar" id="topbar">
+    <span>✦ Free Delivery on Orders Above ₹2,999 ✦</span>
+    <span class="topbar-divider">|</span>
+    <span>📞 Call Us: +91 98765 43210</span>
+    <span class="topbar-divider">|</span>
+    <span>💬 WhatsApp Orders Available</span>
+  </div>
 
-<!-- NAV -->
-<nav>
-  <a href="#" class="nav-logo">RISING<span>.</span></a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#services">Programs</a></li>
-    <li><a href="#schedule">Schedule</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <button class="nav-cta">Join Now</button>
-</nav>
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="brand-emblem">❋</div>
+      <div class="brand-text">
+        <span class="brand-name">Silk Heritage</span>
+        <span class="brand-tagline">Since 1987 · Pure Tradition</span>
+      </div>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active" id="navHome">Home</a>
+      <a href="#categories" class="nav-link" id="navCategories">Collections</a>
+      <a href="#featured" class="nav-link" id="navFeatured">Featured</a>
+      <a href="#about" class="nav-link" id="navAbout">Our Story</a>
+      <a href="#contact" class="nav-link" id="navContact">Contact</a>
+    </nav>
+    <a href="https://wa.me/919876543210" target="_blank" class="whatsapp-btn" id="whatsappNavBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      WhatsApp
+    </a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-number">4.7</div>
-  
-  <div class="hero-badge">Chennai's Premium Fitness Studio</div>
-  <h1 class="hero-title">
-    RISE<br>
-    <span class="accent">STRONGER.</span><br>
-    EVERY DAY.
-  </h1>
-  <p class="hero-sub">
-    CIT Nagar's most motivating training environment. 
-    Expert coaching, modern equipment, real results.
-  </p>
-  <div class="hero-actions">
-    <button class="btn-primary">Start Your Journey</button>
-    <a href="#about" class="btn-secondary">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor"/><path d="M6 8l2 2 4-4" stroke="currentColor" stroke-linecap="round"/></svg>
-      Explore More
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+    <button class="close-menu" id="closeMenuBtn">✕</button>
+    <div class="mobile-brand">
+      <div class="brand-emblem-lg">❋</div>
+      <span>Silk Heritage</span>
+    </div>
+    <nav class="mobile-nav">
+      <a href="#home" class="mobile-nav-link" id="mNavHome">Home</a>
+      <a href="#categories" class="mobile-nav-link" id="mNavCategories">Collections</a>
+      <a href="#featured" class="mobile-nav-link" id="mNavFeatured">Featured</a>
+      <a href="#about" class="mobile-nav-link" id="mNavAbout">Our Story</a>
+      <a href="#contact" class="mobile-nav-link" id="mNavContact">Contact</a>
+    </nav>
+    <a href="https://wa.me/919876543210" target="_blank" class="whatsapp-btn-lg" id="mNavWhatsapp">
+      Order on WhatsApp
     </a>
   </div>
 
-  <div class="hero-stats">
-    <div class="stat">
-      <div class="stat-num">4.7★</div>
-      <div class="stat-label">Google Rating</div>
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <img src="images/hero_saree.png" alt="Luxurious Indian Saree Collection" class="hero-img" />
+      <div class="hero-overlay"></div>
     </div>
-    <div class="stat-divider"></div>
-    <div class="stat">
-      <div class="stat-num">286</div>
-      <div class="stat-label">Reviews</div>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat">
-      <div class="stat-num">6AM</div>
-      <div class="stat-label">Opens Daily</div>
-    </div>
-  </div>
-</section>
-
-<!-- MARQUEE -->
-<div class="marquee-wrap">
-  <div class="marquee-track">
-    <span class="marquee-item">STRENGTH TRAINING <span class="marquee-dot"></span></span>
-    <span class="marquee-item">CARDIO <span class="marquee-dot"></span></span>
-    <span class="marquee-item">PERSONAL TRAINING <span class="marquee-dot"></span></span>
-    <span class="marquee-item">WEIGHT LOSS <span class="marquee-dot"></span></span>
-    <span class="marquee-item">MUSCLE BUILDING <span class="marquee-dot"></span></span>
-    <span class="marquee-item">FLEXIBILITY <span class="marquee-dot"></span></span>
-    <span class="marquee-item">HIIT <span class="marquee-dot"></span></span>
-    <span class="marquee-item">FUNCTIONAL FITNESS <span class="marquee-dot"></span></span>
-    <span class="marquee-item">STRENGTH TRAINING <span class="marquee-dot"></span></span>
-    <span class="marquee-item">CARDIO <span class="marquee-dot"></span></span>
-    <span class="marquee-item">PERSONAL TRAINING <span class="marquee-dot"></span></span>
-    <span class="marquee-item">WEIGHT LOSS <span class="marquee-dot"></span></span>
-    <span class="marquee-item">MUSCLE BUILDING <span class="marquee-dot"></span></span>
-    <span class="marquee-item">FLEXIBILITY <span class="marquee-dot"></span></span>
-    <span class="marquee-item">HIIT <span class="marquee-dot"></span></span>
-    <span class="marquee-item">FUNCTIONAL FITNESS <span class="marquee-dot"></span></span>
-  </div>
-</div>
-
-<!-- ABOUT -->
-<section class="section" id="about">
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <div class="section-label">Who We Are</div>
-      <h2 class="section-title">BUILT FOR<br>CHAMPIONS</h2>
-      <p>Rising Fitness Studio is CIT Nagar's premier training destination — a space designed to push limits, build discipline, and deliver real, lasting results.</p>
-      <p>With a 4.7-star rating from over 286 members, our reputation speaks for itself. We combine expert coaching, quality equipment, and a motivating community to keep you coming back stronger every session.</p>
-      <div class="about-features">
-        <div class="feature-chip"><span class="dot"></span> Modern Equipment</div>
-        <div class="feature-chip"><span class="dot"></span> Expert Trainers</div>
-        <div class="feature-chip"><span class="dot"></span> AC Facility</div>
-        <div class="feature-chip"><span class="dot"></span> Locker Rooms</div>
-        <div class="feature-chip"><span class="dot"></span> Personal Plans</div>
-        <div class="feature-chip"><span class="dot"></span> Diet Guidance</div>
+    <!-- Decorative mandala rings -->
+    <div class="mandala-ring ring-1"></div>
+    <div class="mandala-ring ring-2"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ Premium Heritage Collection ✦</div>
+      <h1 class="hero-title">
+        <span class="hero-title-line1">Weaving</span>
+        <span class="hero-title-line2">Timeless Traditions</span>
+      </h1>
+      <p class="hero-subtitle">
+        Discover India's finest silk sarees — handcrafted with love,<br />
+        woven with centuries of tradition &amp; artisanal excellence.
+      </p>
+      <div class="hero-cta">
+        <a href="#categories" class="btn-primary" id="heroShopBtn">Explore Collections</a>
+        <a href="#about" class="btn-outline" id="heroAboutBtn">Our Legacy</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">5000+</span>
+          <span class="stat-label">Sarees in Stock</span>
+        </div>
+        <div class="stat-divider">✦</div>
+        <div class="stat">
+          <span class="stat-number">35+</span>
+          <span class="stat-label">Years of Legacy</span>
+        </div>
+        <div class="stat-divider">✦</div>
+        <div class="stat">
+          <span class="stat-number">10K+</span>
+          <span class="stat-label">Happy Brides</span>
+        </div>
       </div>
     </div>
+    <div class="scroll-indicator" id="scrollIndicator">
+      <span>Scroll to Explore</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </section>
 
-    <div class="about-visual reveal">
-      <div class="about-card">
-        <div class="rating-big">4.7</div>
-        <div class="stars">
-          <span class="star">★</span><span class="star">★</span><span class="star">★</span>
-          <span class="star">★</span><span class="star" style="opacity:0.6">★</span>
+  <!-- ========== MARQUEE STRIP ========== -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>✦ Authentic Kanchipuram Silks</span>
+      <span>🌸 New Arrivals Every Week</span>
+      <span>✦ Handloom Certified</span>
+      <span>🌺 Custom Embroidery Available</span>
+      <span>✦ COD Available Pan India</span>
+      <span>🌸 Bridal Packages Available</span>
+      <span>✦ Authentic Kanchipuram Silks</span>
+      <span>🌸 New Arrivals Every Week</span>
+      <span>✦ Handloom Certified</span>
+      <span>🌺 Custom Embroidery Available</span>
+      <span>✦ COD Available Pan India</span>
+      <span>🌸 Bridal Packages Available</span>
+    </div>
+  </div>
+
+  <!-- ========== CATEGORIES SECTION ========== -->
+  <section class="categories" id="categories">
+    <div class="section-header">
+      <div class="section-ornament">⸻ ❋ ⸻</div>
+      <h2 class="section-title">Our Collections</h2>
+      <p class="section-subtitle">
+        Explore our curated categories – each saree a masterpiece of Indian textile artistry
+      </p>
+    </div>
+
+    <div class="categories-grid">
+      <!-- Soft Silk -->
+      <div class="category-card" id="catSoftSilk">
+        <div class="cat-img-wrap">
+          <img src="images/soft_silk.png" alt="Soft Silk Sarees" class="cat-img" />
+          <div class="cat-overlay">
+            <a href="#contact" class="cat-action-btn" id="softSilkEnquireBtn">Enquire Now</a>
+          </div>
+          <div class="cat-badge">Bestseller</div>
         </div>
-        <div class="rating-count">Based on 286 Google Reviews</div>
-        <div class="review-list">
-          <div class="review-item">
-            <div class="review-meta">
-              <span class="review-author">Karthik R.</span>
-              <span class="review-stars">★★★★★</span>
+        <div class="cat-body">
+          <div class="cat-icon">🌸</div>
+          <h3 class="cat-name">Soft Silk</h3>
+          <p class="cat-desc">
+            Feather-light and breathable, our Soft Silk sarees drape effortlessly for daily elegance and festive charm.
+          </p>
+          <div class="cat-features">
+            <span>✓ Lightweight Weave</span>
+            <span>✓ All-Day Comfort</span>
+            <span>✓ 80+ Shades</span>
+          </div>
+          <div class="cat-price">Starting ₹1,499</div>
+        </div>
+      </div>
+
+      <!-- Silk Cotton -->
+      <div class="category-card" id="catSilkCotton">
+        <div class="cat-img-wrap">
+          <img src="images/silk_cotton.png" alt="Silk Cotton Sarees" class="cat-img" />
+          <div class="cat-overlay">
+            <a href="#contact" class="cat-action-btn" id="silkCottonEnquireBtn">Enquire Now</a>
+          </div>
+          <div class="cat-badge cat-badge-new">New Arrivals</div>
+        </div>
+        <div class="cat-body">
+          <div class="cat-icon">🦚</div>
+          <h3 class="cat-name">Silk Cotton</h3>
+          <p class="cat-desc">
+            The perfect blend of luxury silk and natural cotton – vibrant temple borders with rich geometric motifs.
+          </p>
+          <div class="cat-features">
+            <span>✓ Temple Borders</span>
+            <span>✓ Handloom Certified</span>
+            <span>✓ 120+ Designs</span>
+          </div>
+          <div class="cat-price">Starting ₹2,199</div>
+        </div>
+      </div>
+
+      <!-- Pure Silk -->
+      <div class="category-card category-card-highlight" id="catPureSilk">
+        <div class="cat-img-wrap">
+          <img src="images/pure_silk.png" alt="Pure Silk Sarees" class="cat-img" />
+          <div class="cat-overlay">
+            <a href="#contact" class="cat-action-btn" id="pureSilkEnquireBtn">Enquire Now</a>
+          </div>
+          <div class="cat-badge cat-badge-premium">Premium</div>
+        </div>
+        <div class="cat-body">
+          <div class="cat-icon">👑</div>
+          <h3 class="cat-name">Pure Silk</h3>
+          <p class="cat-desc">
+            Authentic Kanchipuram Pure Silk sarees with hallmarked zari – the pinnacle of Indian textile heritage.
+          </p>
+          <div class="cat-features">
+            <span>✓ Hallmark Certified</span>
+            <span>✓ Heavy Zari Work</span>
+            <span>✓ Heirloom Quality</span>
+          </div>
+          <div class="cat-price">Starting ₹4,999</div>
+        </div>
+      </div>
+
+      <!-- Marriage Traditions -->
+      <div class="category-card" id="catMarriage">
+        <div class="cat-img-wrap">
+          <img src="images/marriage_traditions.png" alt="Marriage Traditions Sarees" class="cat-img" />
+          <div class="cat-overlay">
+            <a href="#contact" class="cat-action-btn" id="marriageEnquireBtn">Enquire Now</a>
+          </div>
+          <div class="cat-badge cat-badge-bridal">Bridal</div>
+        </div>
+        <div class="cat-body">
+          <div class="cat-icon">💍</div>
+          <h3 class="cat-name">Marriage Traditions</h3>
+          <p class="cat-desc">
+            Curated bridal collections rooted in South Indian marriage customs — from muhurtham silk to reception elegance.
+          </p>
+          <div class="cat-features">
+            <span>✓ Bridal Packages</span>
+            <span>✓ Custom Sizing</span>
+            <span>✓ Set Sarees Available</span>
+          </div>
+          <div class="cat-price">Starting ₹6,999</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHY CHOOSE US ========== -->
+  <section class="why-us">
+    <div class="why-us-inner">
+      <div class="section-header">
+        <div class="section-ornament">⸻ ❋ ⸻</div>
+        <h2 class="section-title">The Silk Heritage Promise</h2>
+        <p class="section-subtitle">35 years of trust, tradition, and uncompromising quality</p>
+      </div>
+      <div class="promises-grid">
+        <div class="promise-card" id="promiseAuthentic">
+          <div class="promise-icon">🔖</div>
+          <h3>100% Authentic</h3>
+          <p>Every saree carries a silk mark certification and handloom board approval.</p>
+        </div>
+        <div class="promise-card" id="promiseHandcraft">
+          <div class="promise-icon">🧵</div>
+          <h3>Master Craftsmen</h3>
+          <p>Woven by 4th-generation weavers from Kanchipuram with over 50 years of experience.</p>
+        </div>
+        <div class="promise-card" id="promiseDelivery">
+          <div class="promise-icon">📦</div>
+          <h3>Safe Delivery</h3>
+          <p>Premium packaging with bubble wrap and silk cloth covers. Shipped pan-India.</p>
+        </div>
+        <div class="promise-card" id="promiseReturn">
+          <div class="promise-icon">🔄</div>
+          <h3>Easy Returns</h3>
+          <p>7-day hassle-free return policy. Customer satisfaction is our priority.</p>
+        </div>
+        <div class="promise-card" id="promiseCustom">
+          <div class="promise-icon">✂️</div>
+          <h3>Custom Orders</h3>
+          <p>Choose your colors, borders, and motifs. We'll weave it to your dream design.</p>
+        </div>
+        <div class="promise-card" id="promiseWhatsapp">
+          <div class="promise-icon">💬</div>
+          <h3>WhatsApp Support</h3>
+          <p>Real-time assistance with live saree videos, styling advice, and order tracking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURED PRODUCTS ========== -->
+  <section class="featured" id="featured">
+    <div class="section-header">
+      <div class="section-ornament">⸻ ❋ ⸻</div>
+      <h2 class="section-title">Signature Pieces</h2>
+      <p class="section-subtitle">Handpicked by our curators — timeless designs that never go out of style</p>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card" id="prod1">
+        <div class="product-img-wrap">
+          <img src="images/pure_silk.png" alt="Crimson Kanchipuram Silk" class="product-img" />
+          <div class="product-tags">
+            <span class="tag tag-new">New</span>
+          </div>
+          <div class="product-hover-info">
+            <button class="quick-enquire" id="qe1" onclick="openWhatsApp('Crimson Kanchipuram Pure Silk')">📩 Quick Enquire</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <span class="product-category">Pure Silk</span>
+          <h3 class="product-name">Crimson Kanchipuram Pure Silk</h3>
+          <div class="product-rating">★★★★★ <span>(48 reviews)</span></div>
+          <div class="product-price">
+            <span class="price-current">₹8,499</span>
+            <span class="price-original">₹11,000</span>
+            <span class="price-discount">23% off</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" id="prod2">
+        <div class="product-img-wrap">
+          <img src="images/soft_silk.png" alt="Rose Petal Soft Silk" class="product-img" />
+          <div class="product-tags">
+            <span class="tag tag-bestseller">Bestseller</span>
+          </div>
+          <div class="product-hover-info">
+            <button class="quick-enquire" id="qe2" onclick="openWhatsApp('Rose Petal Soft Silk')">📩 Quick Enquire</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <span class="product-category">Soft Silk</span>
+          <h3 class="product-name">Rose Petal Soft Silk</h3>
+          <div class="product-rating">★★★★★ <span>(92 reviews)</span></div>
+          <div class="product-price">
+            <span class="price-current">₹2,299</span>
+            <span class="price-original">₹3,000</span>
+            <span class="price-discount">23% off</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" id="prod3">
+        <div class="product-img-wrap">
+          <img src="images/silk_cotton.png" alt="Peacock Temple Silk Cotton" class="product-img" />
+          <div class="product-tags">
+            <span class="tag tag-limited">Limited</span>
+          </div>
+          <div class="product-hover-info">
+            <button class="quick-enquire" id="qe3" onclick="openWhatsApp('Peacock Temple Silk Cotton')">📩 Quick Enquire</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <span class="product-category">Silk Cotton</span>
+          <h3 class="product-name">Peacock Temple Silk Cotton</h3>
+          <div class="product-rating">★★★★☆ <span>(37 reviews)</span></div>
+          <div class="product-price">
+            <span class="price-current">₹3,199</span>
+            <span class="price-original">₹4,200</span>
+            <span class="price-discount">24% off</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" id="prod4">
+        <div class="product-img-wrap">
+          <img src="images/marriage_traditions.png" alt="Royal Bridal Set" class="product-img" />
+          <div class="product-tags">
+            <span class="tag tag-bridal">Bridal</span>
+          </div>
+          <div class="product-hover-info">
+            <button class="quick-enquire" id="qe4" onclick="openWhatsApp('Royal Bridal Set Saree')">📩 Quick Enquire</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <span class="product-category">Marriage Traditions</span>
+          <h3 class="product-name">Royal Bridal Set Saree</h3>
+          <div class="product-rating">★★★★★ <span>(71 reviews)</span></div>
+          <div class="product-price">
+            <span class="price-current">₹12,999</span>
+            <span class="price-original">₹17,500</span>
+            <span class="price-discount">26% off</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="testimonials">
+    <div class="testimonials-bg-pattern"></div>
+    <div class="section-header">
+      <div class="section-ornament" style="color:#fff8e7;">⸻ ❋ ⸻</div>
+      <h2 class="section-title" style="color:#fff8e7;">What Our Brides Say</h2>
+      <p class="section-subtitle" style="color:rgba(255,248,231,0.75);">Real stories from women who wore their dreams</p>
+    </div>
+    <div class="testimonials-track-wrap">
+      <div class="testimonials-track" id="testimonialTrack">
+        <div class="testimonial-card" id="tcard1">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"The Kanchipuram silk I bought for my wedding was absolutely stunning. The zari work was so intricate — every guest complimented it. Truly heirloom quality!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">P</div>
+            <div>
+              <div class="author-name">Priya Ramachandran</div>
+              <div class="author-detail">Bride · Chennai</div>
             </div>
-            <p class="review-text">"This gym offers a comfortable and motivating environment for workouts. The trainers are fantastic!"</p>
           </div>
-          <div class="review-item">
-            <div class="review-meta">
-              <span class="review-author">Priya S.</span>
-              <span class="review-stars">★★★★★</span>
+        </div>
+        <div class="testimonial-card" id="tcard2">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Ordered 3 soft silk sarees online through WhatsApp — the videos they sent were so helpful! The colours are vibrant and the fabric is exactly as described. Will shop again."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">M</div>
+            <div>
+              <div class="author-name">Meena Subramaniam</div>
+              <div class="author-detail">Regular Customer · Coimbatore</div>
             </div>
-            <p class="review-text">"Best gym in CIT Nagar. Clean, well-equipped, and the staff is very helpful and professional."</p>
           </div>
-          <div class="review-item">
-            <div class="review-meta">
-              <span class="review-author">Arun M.</span>
-              <span class="review-stars">★★★★★</span>
+        </div>
+        <div class="testimonial-card" id="tcard3">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Silk Heritage made my daughter's wedding unforgettable. The bridal set was magnificent and the staff helped us choose the perfect combination. Highly recommended!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">S</div>
+            <div>
+              <div class="author-name">Savithri Annamalai</div>
+              <div class="author-detail">Mother of Bride · Madurai</div>
             </div>
-            <p class="review-text">"Great atmosphere and excellent trainers. Seen amazing results in just 3 months of joining."</p>
+          </div>
+        </div>
+        <div class="testimonial-card" id="tcard4">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"I gifted a pure silk saree to my mother for her 60th birthday. She was moved to tears. The packaging was gorgeous and delivery was faster than expected. Thank you!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">D</div>
+            <div>
+              <div class="author-name">Divya Krishnamurthy</div>
+              <div class="author-detail">Gift Purchase · Bengaluru</div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+    <div class="testimonial-dots" id="testimonialDots">
+      <button class="dot active" id="dot0" onclick="goToTestimonial(0)"></button>
+      <button class="dot" id="dot1" onclick="goToTestimonial(1)"></button>
+      <button class="dot" id="dot2" onclick="goToTestimonial(2)"></button>
+      <button class="dot" id="dot3" onclick="goToTestimonial(3)"></button>
+    </div>
+  </section>
 
-<!-- SERVICES -->
-<section class="section services-bg" id="services">
-  <div class="reveal">
-    <div class="section-label">What We Offer</div>
-    <h2 class="section-title">OUR PROGRAMS</h2>
-  </div>
-  <div class="services-grid">
-    <div class="service-card reveal">
-      <span class="service-icon">🏋️</span>
-      <span class="service-num">01</span>
-      <div class="service-name">Strength Training</div>
-      <p class="service-desc">Build raw power and functional strength with free weights, barbells, and guided resistance programs tailored to your goals.</p>
-    </div>
-    <div class="service-card reveal">
-      <span class="service-icon">🔥</span>
-      <span class="service-num">02</span>
-      <div class="service-name">HIIT & Cardio</div>
-      <p class="service-desc">Torch calories and boost endurance with high-intensity interval sessions and structured cardio programming.</p>
-    </div>
-    <div class="service-card reveal">
-      <span class="service-icon">👤</span>
-      <span class="service-num">03</span>
-      <div class="service-name">Personal Training</div>
-      <p class="service-desc">One-on-one sessions with certified trainers who craft a plan built specifically around your body, schedule, and ambitions.</p>
-    </div>
-    <div class="service-card reveal">
-      <span class="service-icon">🥗</span>
-      <span class="service-num">04</span>
-      <div class="service-name">Diet & Nutrition</div>
-      <p class="service-desc">Complement your workouts with expert nutritional guidance that accelerates fat loss and muscle gain simultaneously.</p>
-    </div>
-    <div class="service-card reveal">
-      <span class="service-icon">🤸</span>
-      <span class="service-num">05</span>
-      <div class="service-name">Flexibility & Mobility</div>
-      <p class="service-desc">Improve range of motion, prevent injury, and recover faster with targeted stretching and mobility coaching.</p>
-    </div>
-    <div class="service-card reveal">
-      <span class="service-icon">🏆</span>
-      <span class="service-num">06</span>
-      <div class="service-name">Weight Management</div>
-      <p class="service-desc">Structured programs for weight loss or muscle gain, tracked and adjusted by trainers every step of the way.</p>
-    </div>
-  </div>
-</section>
-
-<!-- SCHEDULE -->
-<section class="section" id="schedule">
-  <div class="reveal">
-    <div class="section-label">Daily Schedule</div>
-    <h2 class="section-title">CLASS TIMETABLE</h2>
-  </div>
-  <table class="schedule-table reveal">
-    <thead>
-      <tr>
-        <th>Time</th>
-        <th>Class</th>
-        <th>Trainer</th>
-        <th>Days</th>
-        <th>Type</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>6:00 AM – 7:30 AM</td>
-        <td>Morning Strength</td>
-        <td>Coach Vikram</td>
-        <td>Mon – Sat</td>
-        <td><span class="tag tag-orange">Strength</span></td>
-      </tr>
-      <tr>
-        <td>7:30 AM – 8:30 AM</td>
-        <td>HIIT Burn</td>
-        <td>Coach Deepa</td>
-        <td>Mon, Wed, Fri</td>
-        <td><span class="tag tag-orange">HIIT</span></td>
-      </tr>
-      <tr>
-        <td>9:00 AM – 10:00 AM</td>
-        <td>Cardio Endurance</td>
-        <td>Coach Raj</td>
-        <td>Tue, Thu, Sat</td>
-        <td><span class="tag tag-white">Cardio</span></td>
-      </tr>
-      <tr>
-        <td>5:00 PM – 6:30 PM</td>
-        <td>Power Lifting</td>
-        <td>Coach Vikram</td>
-        <td>Mon – Fri</td>
-        <td><span class="tag tag-orange">Strength</span></td>
-      </tr>
-      <tr>
-        <td>6:30 PM – 7:30 PM</td>
-        <td>Functional Fitness</td>
-        <td>Coach Ananya</td>
-        <td>Mon, Wed, Fri</td>
-        <td><span class="tag tag-white">Functional</span></td>
-      </tr>
-      <tr>
-        <td>7:30 PM – 8:30 PM</td>
-        <td>Mobility & Stretch</td>
-        <td>Coach Deepa</td>
-        <td>Tue, Thu, Sun</td>
-        <td><span class="tag tag-white">Mobility</span></td>
-      </tr>
-      <tr>
-        <td>8:30 PM – 9:30 PM</td>
-        <td>Open Floor Training</td>
-        <td>Floor Trainer</td>
-        <td>Daily</td>
-        <td><span class="tag tag-white">Open</span></td>
-      </tr>
-    </tbody>
-  </table>
-</section>
-
-<!-- INFO + CONTACT -->
-<section id="contact">
-  <div class="info-section">
-    <div class="info-block reveal">
-      <h3>HOURS</h3>
-      <div class="open-now"><span class="open-dot"></span> Open Now</div>
-      <div class="hours-list">
-        <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">6:00 AM – 10:00 PM</span></div>
-        <div class="hours-row today"><span class="hours-day">Tuesday ← Today</span><span class="hours-time">6:00 AM – 10:00 PM</span></div>
-        <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">6:00 AM – 10:00 PM</span></div>
-        <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">6:00 AM – 10:00 PM</span></div>
-        <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">6:00 AM – 10:00 PM</span></div>
-        <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">6:00 AM – 10:00 PM</span></div>
-        <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">7:00 AM – 9:00 PM</span></div>
+  <!-- ========== ABOUT SECTION ========== -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-img-col">
+        <div class="about-img-frame">
+          <img src="images/pure_silk.png" alt="Our Heritage Weaving" class="about-img" />
+          <div class="about-img-badge">Est. 1987</div>
+        </div>
+        <div class="about-img-frame about-img-sm">
+          <img src="images/silk_cotton.png" alt="Traditional Weaving" class="about-img" />
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-ornament" style="text-align:left; margin-bottom:0.5rem;">⸻ ❋ ⸻</div>
+        <h2 class="section-title" style="text-align:left;">Our Story – A Legacy of Silk</h2>
+        <p class="about-text">
+          Founded in 1987 in the heart of Kanchipuram, Silk Heritage began as a small family weaving unit with a single loom and a dream — to bring authentic South Indian silk sarees to every household.
+        </p>
+        <p class="about-text">
+          Today, three generations later, we work with over 200 master weavers, preserving ancient techniques like <em>korvai</em> and <em>zari interlocking</em> that have been passed down for centuries. Every saree we create carries a story, a soul, and a legacy.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <span class="highlight-icon">🏅</span>
+            <div>
+              <strong>Award-Winning</strong>
+              <span>National Handloom Award 2019</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon">🧶</span>
+            <div>
+              <strong>200+ Weavers</strong>
+              <span>Directly employed artisans</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon">🌍</span>
+            <div>
+              <strong>Ships Worldwide</strong>
+              <span>USA, UK, Singapore &amp; beyond</span>
+            </div>
+          </div>
+        </div>
+        <a href="#contact" class="btn-primary" id="aboutContactBtn" style="margin-top:2rem; display:inline-block;">Connect With Us</a>
       </div>
     </div>
-    <div class="info-block reveal">
-      <h3>CONTACT</h3>
-      <div class="contact-items">
-        <div class="contact-item">
-          <div class="contact-icon">📞</div>
-          <div>
-            <div class="contact-label">Phone</div>
-            <div class="contact-value"><a href="tel:+918939965557">+91 89399 65557</a></div>
-          </div>
+  </section>
+
+  <!-- ========== CONTACT / ENQUIRY SECTION ========== -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="section-header">
+        <div class="section-ornament">⸻ ❋ ⸻</div>
+        <h2 class="section-title">Enquire Now</h2>
+        <p class="section-subtitle">Tell us what you're looking for — we'll help you find the perfect saree</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-form-wrap">
+          <form id="enquiryForm" class="enquiry-form" novalidate>
+            <div class="form-group">
+              <label for="custName">Full Name *</label>
+              <input type="text" id="custName" placeholder="Your Name" required />
+              <span class="form-error" id="nameError">Please enter your name</span>
+            </div>
+            <div class="form-group">
+              <label for="custMobile">Mobile Number *</label>
+              <input type="tel" id="custMobile" placeholder="+91 XXXXX XXXXX" required />
+              <span class="form-error" id="mobileError">Please enter a valid 10-digit mobile number</span>
+            </div>
+            <div class="form-group">
+              <label for="custCategory">Category</label>
+              <select id="custCategory">
+                <option value="">Select Category</option>
+                <option value="Soft Silk">Soft Silk</option>
+                <option value="Silk Cotton">Silk Cotton</option>
+                <option value="Pure Silk">Pure Silk</option>
+                <option value="Marriage Traditions">Marriage Traditions</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="custBudget">Budget Range</label>
+              <select id="custBudget">
+                <option value="">Select Budget</option>
+                <option value="Under ₹2,000">Under ₹2,000</option>
+                <option value="₹2,000 – ₹5,000">₹2,000 – ₹5,000</option>
+                <option value="₹5,000 – ₹10,000">₹5,000 – ₹10,000</option>
+                <option value="Above ₹10,000">Above ₹10,000</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="custMessage">Message / Special Requirements</label>
+              <textarea id="custMessage" rows="4" placeholder="Tell us about your occasion, preferred colours, design preferences..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn" id="submitEnquiryBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Send Enquiry on WhatsApp
+            </button>
+          </form>
         </div>
-        <div class="contact-item">
-          <div class="contact-icon">📍</div>
-          <div>
-            <div class="contact-label">Address</div>
-            <div class="contact-value">39, North Rd, CIT Nagar West,<br>CIT Nagar, Chennai – 600035</div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">⭐</div>
-          <div>
-            <div class="contact-label">Google Reviews</div>
-            <div class="contact-value"><a href="#">4.7 Stars · 286 Reviews</a></div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">🗺️</div>
-          <div>
-            <div class="contact-label">Get Directions</div>
-            <div class="contact-value"><a href="https://maps.google.com?q=39+North+Rd+CIT+Nagar+Chennai" target="_blank">Open in Google Maps →</a></div>
+        <div class="contact-info-panel">
+          <div class="contact-info-card">
+            <h3 class="contact-info-title">Visit Our Showroom</h3>
+            <div class="contact-info-item">
+              <span class="ci-icon">📍</span>
+              <div>
+                <strong>Address</strong>
+                <p>23, Silk Weavers Street,<br />Kanchipuram – 631 501,<br />Tamil Nadu, India</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <span class="ci-icon">📞</span>
+              <div>
+                <strong>Phone / WhatsApp</strong>
+                <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <span class="ci-icon">📧</span>
+              <div>
+                <strong>Email</strong>
+                <p><a href="mailto:hello@silkheritage.in">hello@silkheritage.in</a></p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <span class="ci-icon">🕐</span>
+              <div>
+                <strong>Showroom Hours</strong>
+                <p>Mon–Sat: 9:00 AM – 8:00 PM<br />Sunday: 10:00 AM – 6:00 PM</p>
+              </div>
+            </div>
+            <a href="https://wa.me/919876543210" target="_blank" class="whatsapp-contact-btn" id="whatsappContactBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Chat on WhatsApp
+            </a>
           </div>
         </div>
       </div>
-      <div class="map-block">
-        <div class="map-grid"></div>
-        <div class="map-pin">📍</div>
-        <div class="map-text">CIT Nagar West, Chennai</div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="brand-emblem-footer">❋</span>
+          <span class="footer-brand-name">Silk Heritage</span>
+        </div>
+        <p class="footer-brand-desc">
+          Weaving India's finest silk tradition since 1987. Authentic, certified, and crafted with love.
+        </p>
+        <div class="footer-social">
+          <a href="#" class="social-link" id="socialFb" title="Facebook">f</a>
+          <a href="#" class="social-link" id="socialInsta" title="Instagram">📸</a>
+          <a href="https://wa.me/919876543210" class="social-link" id="socialWa" title="WhatsApp">💬</a>
+          <a href="#" class="social-link" id="socialYt" title="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <h4>Collections</h4>
+        <a href="#categories">Soft Silk Sarees</a>
+        <a href="#categories">Silk Cotton Sarees</a>
+        <a href="#categories">Pure Silk Sarees</a>
+        <a href="#categories">Marriage Traditions</a>
+        <a href="#featured">Signature Pieces</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#about">Our Story</a>
+        <a href="#contact">Enquire Now</a>
+        <a href="#">Bulk Orders</a>
+        <a href="#">Size Guide</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Contact</h4>
+        <a href="tel:+919876543210">📞 +91 98765 43210</a>
+        <a href="mailto:hello@silkheritage.in">✉ hello@silkheritage.in</a>
+        <a href="#">📍 Kanchipuram, TN</a>
+        <a href="https://wa.me/919876543210">💬 WhatsApp Order</a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section">
-  <div>
-    <h2 class="cta-title">START YOUR<br>RISE TODAY.</h2>
-    <p class="cta-sub">First session on us. No commitments. Just results.</p>
-  </div>
-  <div class="cta-right">
-    <div class="cta-form">
-      <input type="text" placeholder="Your phone number">
-      <button class="btn-dark">Claim Free Trial</button>
+    <div class="footer-bottom">
+      <p>© 2026 Silk Heritage. All Rights Reserved. Crafted with ❤️ in Kanchipuram.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <span>·</span>
+        <a href="#">Terms of Service</a>
+        <span>·</span>
+        <a href="#">Shipping Policy</a>
+      </div>
     </div>
-    <p class="cta-note">Or call us directly: <strong>+91 89399 65557</strong></p>
-  </div>
-</section>
+  </footer>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-brand">
-    <a href="#" class="nav-logo">RISING<span>.</span></a>
-    <p>CIT Nagar's premier fitness studio. Where discipline meets results. Open 7 days a week.</p>
-  </div>
-  <div class="footer-col">
-    <h4>Quick Links</h4>
-    <ul>
-      <li><a href="#about">About Us</a></li>
-      <li><a href="#services">Programs</a></li>
-      <li><a href="#schedule">Schedule</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-  <div class="footer-col">
-    <h4>Programs</h4>
-    <ul>
-      <li><a href="#">Strength Training</a></li>
-      <li><a href="#">HIIT & Cardio</a></li>
-      <li><a href="#">Personal Training</a></li>
-      <li><a href="#">Diet Guidance</a></li>
-    </ul>
-  </div>
-</footer>
-<div class="footer-bottom">
-  <span>© 2025 Rising Fitness Studio. All rights reserved.</span>
-  <span>39, North Rd, CIT Nagar, Chennai 600035 · <a href="tel:+918939965557">+91 89399 65557</a></span>
-</div>
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/919876543210" target="_blank" class="float-whatsapp" id="floatWhatsapp" title="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    <span class="float-wa-tooltip">Order on WhatsApp</span>
+  </a>
 
-<script>
-  // Custom cursor
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
-  function animateRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animateRing); }
-  animateRing();
-  document.querySelectorAll('a, button').forEach(el => {
-    el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2)'; ring.style.transform = 'translate(-50%,-50%) scale(1.5)'; ring.style.borderColor = 'rgba(255,77,0,0.8)'; });
-    el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.borderColor = 'rgba(255,77,0,0.5)'; });
-  });
-
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 80);
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
-
-  // Nav scroll effect
-  window.addEventListener('scroll', () => {
-    const nav = document.querySelector('nav');
-    nav.style.background = window.scrollY > 60 ? 'rgba(10,10,10,0.97)' : 'linear-gradient(to bottom, rgba(10,10,10,0.95), transparent)';
-  });
-</script>
+  <script src="script.js"></script>
 </body>
 </html>
-
